@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>No tratar: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendAgain>Volver a tratar: {0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>Los médicos no tratarán esta afección. Haz clic derecho para cambiarlo.</SelectiveTending_Tooltip>
+</LanguageData>

@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>Don't tend: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendAgain>Tend again: {0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>Doctors won't tend this condition. Right-click to change.</SelectiveTending_Tooltip>
+</LanguageData>

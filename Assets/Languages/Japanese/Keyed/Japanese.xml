@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>看病しない：{0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendAgain>再び看病する：{0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>医者はこの症状を看病しません。右クリックで変更します。</SelectiveTending_Tooltip>
+</LanguageData>

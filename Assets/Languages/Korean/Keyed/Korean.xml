@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>치료 안 함: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendAgain>다시 치료: {0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>의사가 이 질환을 치료하지 않습니다. 우클릭하여 변경합니다.</SelectiveTending_Tooltip>
+</LanguageData>

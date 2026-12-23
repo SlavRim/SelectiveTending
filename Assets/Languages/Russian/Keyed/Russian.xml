@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>Не лечить: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendAgain>Снова лечить: {0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>Врачи не будут лечить это состояние. ПКМ, чтобы изменить.</SelectiveTending_Tooltip>
+</LanguageData>

@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>不治疗：{0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendAgain>恢复治疗：{0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>医生不会治疗此病症。右键单击以更改。</SelectiveTending_Tooltip>
+</LanguageData>

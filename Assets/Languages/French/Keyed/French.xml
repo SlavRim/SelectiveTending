@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>Ne pas soigner : {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendAgain>Soigner à nouveau : {0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>Les médecins ne soigneront pas cette affection. Clic droit pour modifier.</SelectiveTending_Tooltip>
+</LanguageData>
