@@ -4,10 +4,7 @@
 		<ModName>SelectiveTending</ModName>
 		<RootNamespace>SelectiveTending</RootNamespace>
 		<PackageId>Sl4vP0weR.SelectiveTending</PackageId>
+		<Harmony>true</Harmony>
 	</PropertyGroup>
-
-	<ItemGroup>
-		<PackageReference Include="Lib.Harmony" Version="2.3.3" ExcludeAssets="runtime" PrivateAssets="all" />
-	</ItemGroup>
 
 </Project>

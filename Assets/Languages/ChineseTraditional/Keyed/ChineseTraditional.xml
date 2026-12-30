@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>不治療：{0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>治療：{0}...</SelectiveTending_TendingMenu>
+	<SelectiveTending_TendAgain>恢復治療：{0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>醫生不會治療此病症。按右鍵以變更。</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>穩定後再治療：{0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>隨時治療：{0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>在患者狀況穩定（無出血、失血、疾病或危及生命的狀況）前，不會對該部位進行手術。已排入手術時不會對其進行治療。按右鍵以變更。</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>穩定後再手術</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>在患者狀況穩定（無出血、失血、疾病或危及生命的狀況）前，不會進行該手術。</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>穩定後再手術：{0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>隨時手術：{0}</SelectiveTending_OperateAnytime>
+</LanguageData>

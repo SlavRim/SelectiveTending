@@ -1,6 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<SelectiveTending_DontTend>看病しない：{0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>看病：{0}...</SelectiveTending_TendingMenu>
 	<SelectiveTending_TendAgain>再び看病する：{0}</SelectiveTending_TendAgain>
 	<SelectiveTending_Tooltip>医者はこの症状を看病しません。右クリックで変更します。</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>安定してから看病する：{0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>いつでも看病する：{0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>この部位への手術は、患者が安定する（出血・失血・病気・生命に関わる状態がない）まで待ちます。手術が予約されている間は看病されません。右クリックで変更します。</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>安定してから手術する</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>患者が安定する（出血・失血・病気・生命に関わる状態がない）まで、この手術は待ちます。</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>安定してから手術する：{0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>いつでも手術する：{0}</SelectiveTending_OperateAnytime>
 </LanguageData>

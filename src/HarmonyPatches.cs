@@ -1,129 +1,93 @@
+using JetBrains.Annotations;
+
 namespace SelectiveTending;
 
-/// <summary>
-/// The patches are applied by hand rather than with attributes: <see cref="Hediff.TendableNow"/>,
-/// <see cref="Hediff.StateIcon"/> and <see cref="Hediff.GetTooltip"/> are virtual, so every
-/// override, including those in other mods, is patched as well.
-/// </summary>
-public static class HarmonyPatches
+[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
+[HarmonyPatch(typeof(Hediff), nameof(Hediff.ExposeData))]
+public static class HediffExposeDataPatch
 {
-    private const string SaveKey = "SelectiveTending_ignoreTending";
+    private const string ModeSaveKey = "SelectiveTending_mode";
 
-    public static void Apply(Harmony harmony)
+    // Saves from before the modes stored whether the condition was ignored.
+    private const string LegacyIgnoredSaveKey = "SelectiveTending_ignoreTending";
+
+    public static void Postfix(Hediff __instance)
     {
-        harmony.Patch(
-            AccessTools.DeclaredMethod(typeof(Hediff), nameof(Hediff.ExposeData)),
-            postfix: new HarmonyMethod(typeof(HarmonyPatches), nameof(ExposeDataPostfix)));
-
-        harmony.Patch(
-            AccessTools.DeclaredMethod(typeof(HealthCardUtility), nameof(HealthCardUtility.EntryClicked)),
-            prefix: new HarmonyMethod(typeof(HarmonyPatches), nameof(EntryClickedPrefix)));
-
-        PatchOverrides(harmony, type => AccessTools.DeclaredMethod(type, nameof(Hediff.TendableNow), [typeof(bool)]),
-            nameof(TendableNowPostfix));
-        PatchOverrides(harmony, type => AccessTools.DeclaredPropertyGetter(type, nameof(Hediff.StateIcon)),
-            nameof(StateIconPostfix));
-        PatchOverrides(harmony, type => AccessTools.DeclaredMethod(type, nameof(Hediff.GetTooltip), [typeof(Pawn), typeof(bool)]),
-            nameof(GetTooltipPostfix));
-    }
-
-    private static void PatchOverrides(Harmony harmony, Func<Type, MethodInfo> find, string postfix)
-    {
-        var patch = new HarmonyMethod(typeof(HarmonyPatches), postfix);
-        foreach (var type in typeof(Hediff).AllSubclasses().Prepend(typeof(Hediff)))
+        var mode = IgnoredHediffs.GetMode(__instance);
+        Scribe_Values.Look(ref mode, ModeSaveKey);
+        if (Scribe.mode != LoadSaveMode.LoadingVars)
+            return;
+        if (mode == TendingMode.Normal)
         {
-            if (type.ContainsGenericParameters)
-                continue;
-            var method = find(type);
-            if (method == null || method.IsAbstract)
-                continue;
-            try
-            {
-                harmony.Patch(method, postfix: patch);
-            }
-            catch (Exception e)
-            {
-                Log.Warning($"[{BuildMetadata.ModName}] Could not patch {type.FullDescription()}.{method.Name}: {e.Message}");
-            }
+            var legacyIgnored = false;
+            Scribe_Values.Look(ref legacyIgnored, LegacyIgnoredSaveKey, false);
+            if (legacyIgnored)
+                mode = TendingMode.Ignore;
         }
+        IgnoredHediffs.SetMode(__instance, mode);
     }
+}
 
-    private static void ExposeDataPostfix(Hediff __instance)
+[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
+[HarmonyPatch(typeof(Bill_Medical), nameof(Bill_Medical.ExposeData))]
+public static class BillMedicalExposeDataPatch
+{
+    private const string OperateWhenStableSaveKey = "SelectiveTending_operateWhenStable";
+
+    public static void Postfix(Bill_Medical __instance)
     {
-        var marked = IgnoredHediffs.IsMarked(__instance);
-        Scribe_Values.Look(ref marked, SaveKey, false);
+        var value = PatientStability.OperatesWhenStable(__instance);
+        Scribe_Values.Look(ref value, OperateWhenStableSaveKey);
         if (Scribe.mode == LoadSaveMode.LoadingVars)
-            IgnoredHediffs.SetMarked(__instance, marked);
+            PatientStability.SetOperateWhenStable(__instance, value);
     }
+}
 
-    private static void TendableNowPostfix(Hediff __instance, ref bool __result)
+/// <summary>Adds the "operate when stable" checkbox to operations in the bills tab.</summary>
+[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
+[HarmonyPatch(typeof(Bill), nameof(Bill.DoConfigInterface))]
+public static class BillConfigInterfacePatch
+{
+    private const float CheckboxSize = 24f;
+
+    public static void Postfix(Bill __instance, Rect rect)
     {
-        if (__result && IgnoredHediffs.IsIgnored(__instance))
+        if (__instance is not Bill_Medical bill || !PatientStability.CanSetOperateWhenStable(bill))
+            return;
+        var label = Translations.SelectiveTending_OperateWhenStable;
+        // The lower half of the row, left of the info card button.
+        var line = new Rect(28f, rect.yMin + 29f, rect.width - 28f - 40f, CheckboxSize);
+        line.width = Mathf.Min(line.width, Text.CalcSize(label).x + CheckboxSize + 10f);
+        var value = PatientStability.OperatesWhenStable(bill);
+        var previous = value;
+        Widgets.CheckboxLabeled(line, label, ref value, placeCheckboxNearText: true);
+        TooltipHandler.TipRegion(line, Translations.SelectiveTending_OperateWhenStableTip);
+        if (value != previous)
+            PatientStability.SetOperateWhenStable(bill, value);
+    }
+}
+
+/// <summary>Operations on a part with a condition set to be treated when stable wait until the patient is stable.</summary>
+[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
+[HarmonyPatch(typeof(Bill_Medical), nameof(Bill_Medical.ShouldDoNow))]
+public static class BillMedicalShouldDoNowPatch
+{
+    public static void Postfix(Bill_Medical __instance, ref bool __result)
+    {
+        if (__result && PatientStability.MustWait(__instance))
             __result = false;
     }
+}
 
-    private static void StateIconPostfix(Hediff __instance, ref TextureAndColor __result)
-    {
-        if (IgnoredHediffs.IsIgnored(__instance))
-            __result = new TextureAndColor(Widgets.CheckboxOffTex, Color.white);
-    }
-
-    private static void GetTooltipPostfix(Hediff __instance, ref string __result)
-    {
-        if (!IgnoredHediffs.IsIgnored(__instance))
-            return;
-        var note = (string)"SelectiveTending_Tooltip".Translate();
-        // An override that calls base gets the note from both postfixes.
-        if (__result == null || !__result.EndsWith(note))
-            __result = __result.NullOrEmpty() ? note : $"{__result}\n\n{note}";
-    }
-
-    /// <summary>Right-clicking a hediff in the health tab opens the menu to ignore it or tend it again.</summary>
-    private static bool EntryClickedPrefix(IEnumerable<Hediff> diffs)
+/// <summary>Right-clicking a hediff in the health tab opens the menu to ignore it or tend it again.</summary>
+[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
+[HarmonyPatch(typeof(HealthCardUtility), nameof(HealthCardUtility.EntryClicked))]
+public static class HealthCardEntryClickedPatch
+{
+    public static bool Prefix(IEnumerable<Hediff> diffs)
     {
         if (Event.current.button != 1)
             return true;
-        return !TryOpenToggleMenu(diffs);
-    }
-
-    /// <summary>The menu options to ignore the hediffs or tend them again, one per UI group.</summary>
-    /// <param name="diffs">Conditions to offer, grouped like the health tab groups them.</param>
-    /// <param name="clickedPart">When set, conditions on other parts (e.g. organs inside it) get their part in the label.</param>
-    public static List<FloatMenuOption> ToggleOptions(IEnumerable<Hediff> diffs, BodyPartRecord clickedPart = null)
-    {
-        var options = new List<FloatMenuOption>();
-        if (diffs == null)
-            return options;
-        // Usually one group, but a caller may pass a whole body part.
-        foreach (var group in diffs.Where(IgnoredHediffs.CanToggle).GroupBy(hediff => hediff.UIGroupKey))
-        {
-            var hediffs = group.ToList();
-            var ignore = !hediffs.All(IgnoredHediffs.IsMarked);
-            string label = hediffs[0].LabelCap;
-            if (clickedPart != null && hediffs[0].Part is { } part && part != clickedPart)
-                label += $" ({part.LabelCap})";
-            options.Add(new FloatMenuOption(
-                (ignore ? "SelectiveTending_DontTend" : "SelectiveTending_TendAgain").Translate(label),
-                () => hediffs.ForEach(hediff => IgnoredHediffs.SetMarked(hediff, ignore)),
-                ignore ? Widgets.CheckboxOffTex : Widgets.CheckboxOnTex,
-                Color.white));
-        }
-        return options;
-    }
-
-    public static bool TryOpenToggleMenu(IEnumerable<Hediff> diffs)
-    {
-        var options = ToggleOptions(diffs);
-        if (options.Count == 0)
-            return false;
-        Find.WindowStack.Add(new FloatMenu(options));
-        return true;
-    }
-
-    /// <summary>The cross shown on ignored hediffs, for UIs that draw their own icons.</summary>
-    public static void DrawIgnoredIcon(Rect rect)
-    {
-        GUI.color = Color.white;
-        Widgets.DrawTextureFitted(rect, Widgets.CheckboxOffTex, 1f);
+        return !ToggleMenu.TryOpen(diffs);
     }
 }

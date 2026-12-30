@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>Nie leczyć: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>Leczenie: {0}...</SelectiveTending_TendingMenu>
+	<SelectiveTending_TendAgain>Leczyć ponownie: {0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>Lekarze nie będą leczyć tego schorzenia. Kliknij prawym przyciskiem, aby zmienić.</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>Leczyć, gdy stabilny: {0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>Leczyć w dowolnym momencie: {0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>Operacje na tej części ciała czekają, aż pacjent będzie stabilny: bez krwawienia, utraty krwi, choroby ani stanów zagrażających życiu. Nie jest leczone, gdy operacja czeka w kolejce. Kliknij prawym przyciskiem, aby zmienić.</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>Operuj, gdy stabilny</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>Operacja czeka, aż pacjent będzie stabilny: bez krwawienia, utraty krwi, choroby ani stanów zagrażających życiu.</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>Operuj, gdy stabilny: {0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>Operuj w dowolnym momencie: {0}</SelectiveTending_OperateAnytime>
+</LanguageData>

@@ -1,6 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<SelectiveTending_DontTend>치료 안 함: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>치료: {0}...</SelectiveTending_TendingMenu>
 	<SelectiveTending_TendAgain>다시 치료: {0}</SelectiveTending_TendAgain>
 	<SelectiveTending_Tooltip>의사가 이 질환을 치료하지 않습니다. 우클릭하여 변경합니다.</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>안정되면 치료: {0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>언제든 치료: {0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>환자가 안정될 때까지(출혈, 혈액 손실, 질병, 생명을 위협하는 상태 없음) 이 부위의 수술을 미룹니다. 수술이 대기 중인 동안에는 치료하지 않습니다. 우클릭하여 변경합니다.</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>안정되면 수술</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>환자가 안정될 때까지(출혈, 혈액 손실, 질병, 생명을 위협하는 상태 없음) 이 수술을 미룹니다.</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>안정되면 수술: {0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>언제든 수술: {0}</SelectiveTending_OperateAnytime>
 </LanguageData>

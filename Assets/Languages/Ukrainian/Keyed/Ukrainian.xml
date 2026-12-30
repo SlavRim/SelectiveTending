@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SelectiveTending_DontTend>Не лікувати: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>Лікування: {0}...</SelectiveTending_TendingMenu>
+	<SelectiveTending_TendAgain>Знову лікувати: {0}</SelectiveTending_TendAgain>
+	<SelectiveTending_Tooltip>Лікарі не лікуватимуть цей стан. ПКМ, щоб змінити.</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>Лікувати при стабільному стані: {0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>Лікувати будь-коли: {0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>Операції на цій частині тіла відкладаються, доки стан пацієнта не стабілізується: немає кровотечі, крововтрати, хвороби та станів, що загрожують життю. Поки операція в черзі, стан не лікується. ПКМ, щоб змінити.</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>Оперувати при стабільному стані</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>Операція відкладається, доки стан пацієнта не стабілізується: немає кровотечі, крововтрати, хвороби та станів, що загрожують життю.</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>Оперувати при стабільному стані: {0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>Оперувати будь-коли: {0}</SelectiveTending_OperateAnytime>
+</LanguageData>

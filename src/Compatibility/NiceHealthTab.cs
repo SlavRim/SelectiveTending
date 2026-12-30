@@ -4,7 +4,8 @@ namespace SelectiveTending.Compatibility;
 /// Nice Health Tab (Andromeda) replaces the health tab with its own widgets. They already read
 /// <see cref="Hediff.TendableNow"/> and <see cref="Hediff.GetTooltip"/>, so tending and tooltips
 /// work as is, but they draw their own icons instead of <see cref="Hediff.StateIcon"/> and only
-/// open surgery menus on right-click. This adds the cross and the toggle to its rows.
+/// open surgery menus on right-click. This adds the cross and the toggle to its rows, and the
+/// "operate when stable" checkbox to its operation rows.
 /// Everything is found by name, so the mod is not needed to build or run, and a part of it that
 /// is renamed in an update is skipped rather than failing.
 /// </summary>
@@ -46,6 +47,9 @@ public static class NiceHealthTab
         patched += Patch(harmony, AccessTools.DeclaredConstructor(typeof(FloatMenu), [typeof(List<FloatMenuOption>)]),
             prefix: nameof(FloatMenuPrefix));
 
+        // Operations tab: its rows are widgets instead of vanilla bill rows.
+        patched += PatchTaskRow(harmony);
+
         Log.Message($"[{BuildMetadata.ModName}] Nice Health Tab compatibility: {patched} patches.");
     }
 
@@ -53,7 +57,7 @@ public static class NiceHealthTab
     {
         if (method == null)
             return 0;
-        HarmonyMethod Get(string name) => name == null ? null : new HarmonyMethod(typeof(NiceHealthTab), name);
+        HarmonyMethod Get(string? name) => name == null ? null : new HarmonyMethod(typeof(NiceHealthTab), name);
         try
         {
             harmony.Patch(method, Get(prefix), Get(postfix), finalizer: Get(finalizer));
@@ -129,7 +133,7 @@ public static class NiceHealthTab
         {
             access.MarginLeft(__instance) = __state;
             var size = Mathf.Min(IconSize, geometry.height);
-            HarmonyPatches.DrawIgnoredIcon(new Rect(geometry.x + __state, geometry.y + (geometry.height - size) / 2f, size, size));
+            ToggleMenu.DrawIgnoredIcon(new Rect(geometry.x + __state, geometry.y + (geometry.height - size) / 2f, size, size));
         }
 
         if (geometry.width <= 0f || geometry.height <= 0f)
@@ -139,13 +143,83 @@ public static class NiceHealthTab
         {
             // Status rows: where the row shows its "needs tending" icon.
             const float size = 22f;
-            HarmonyPatches.DrawIgnoredIcon(new Rect(geometry.xMax - size - 3f, geometry.y + (geometry.height - size) / 2f, size, size));
+            ToggleMenu.DrawIgnoredIcon(new Rect(geometry.xMax - size - 3f, geometry.y + (geometry.height - size) / 2f, size, size));
         }
 
         var current = Event.current;
         if (current.type == EventType.MouseDown && current.button == 1 && Mouse.IsOver(geometry)
-            && HarmonyPatches.TryOpenToggleMenu(hediffs))
+            && ToggleMenu.TryOpen(hediffs))
             current.Use();
+    }
+
+    #endregion
+
+    #region Operations
+
+    private const float TaskCheckboxSize = 20f;
+
+    private static FieldInfo taskBill;
+    private static FieldInfo taskVisible;
+    private static MethodInfo taskInnerRect;
+
+    private static int PatchTaskRow(Harmony harmony)
+    {
+        var type = AccessTools.TypeByName(Ns + "SurgeryTaskRow");
+        if (type == null)
+            return 0;
+        taskBill = AccessTools.Field(type, "Bill");
+        taskVisible = AccessTools.Field(type, "Visible");
+        taskInnerRect = AccessTools.PropertyGetter(type, "InnerRect");
+        if (taskBill == null || taskVisible == null || taskInnerRect == null)
+            return 0;
+        return Patch(harmony, AccessTools.DeclaredMethod(type, "Draw", []),
+            prefix: nameof(TaskRowPrefix), postfix: nameof(TaskRowPostfix));
+    }
+
+    /// <summary>The row's operation and area, when the player can set it to operate when stable and the row is shown.</summary>
+    private static Bill_Medical? TaskBillOf(object row, out Rect inner)
+    {
+        inner = default;
+        if (taskBill.GetValue(row) is not Bill_Medical bill || taskVisible.GetValue(row) is false
+            || !PatientStability.CanSetOperateWhenStable(bill))
+            return null;
+        inner = (Rect)taskInnerRect.Invoke(row, null);
+        return inner.width <= 0f || inner.height <= 0f ? null : bill;
+    }
+
+    /// <summary>Where the "operate when stable" checkbox goes: left of the row's delete button.</summary>
+    private static Rect TaskCheckbox(Rect inner) =>
+        new(inner.xMax - 20f - 4f - TaskCheckboxSize, inner.y + (inner.height - TaskCheckboxSize) / 2f, TaskCheckboxSize, TaskCheckboxSize);
+
+    /// <summary>A click on the checkbox toggles it and skips the row, which would select it and start dragging it.</summary>
+    private static bool TaskRowPrefix(object __instance)
+    {
+        var current = Event.current;
+        if (current.type != EventType.MouseDown || current.button != 0 || TaskBillOf(__instance, out var inner) is not { } bill
+            || !Mouse.IsOver(TaskCheckbox(inner)))
+            return true;
+        PatientStability.SetOperateWhenStable(bill, !PatientStability.OperatesWhenStable(bill));
+        Verse.Sound.SoundStarter.PlayOneShotOnCamera(SoundDefOf.Click);
+        current.Use();
+        return false;
+    }
+
+    private static void TaskRowPostfix(object __instance)
+    {
+        if (TaskBillOf(__instance, out var inner) is not { } bill)
+            return;
+        var rect = TaskCheckbox(inner);
+        GUI.color = Color.white;
+        Widgets.CheckboxDraw(rect.x, rect.y, PatientStability.OperatesWhenStable(bill), false, rect.width);
+        TooltipHandler.TipRegion(rect, $"{Translations.SelectiveTending_OperateWhenStable}\n\n{Translations.SelectiveTending_OperateWhenStableTip}");
+
+        // The row itself ignores right-clicks, so they open the menu to change the operation.
+        var current = Event.current;
+        if (current.type == EventType.MouseDown && current.button == 1 && Mouse.IsOver(inner))
+        {
+            Find.WindowStack.Add(new FloatMenu(ToggleMenu.OperationOptions(bill)));
+            current.Use();
+        }
     }
 
     #endregion
@@ -176,7 +250,7 @@ public static class NiceHealthTab
     }
 
     // Called with each group just before its row is drawn.
-    private static void CalcBloodLossPostfix(IGrouping<int, Hediff> grp)
+    private static void CalcBloodLossPostfix(IGrouping<int, Hediff>? grp)
     {
         if (inLegacyList)
             currentGroup = grp?.ToList();
@@ -196,7 +270,7 @@ public static class NiceHealthTab
             if (SublayerIcon != null)
                 right -= SublayerIcon.width > SublayerIcon.height ? rect.height * 2f : rect.height + 3f;
             var size = Mathf.Min(IconSize + 4f, rect.height);
-            HarmonyPatches.DrawIgnoredIcon(new Rect(right - size, rect.y + (rect.height - size) / 2f, size, size));
+            ToggleMenu.DrawIgnoredIcon(new Rect(right - size, rect.y + (rect.height - size) / 2f, size, size));
         }
         LeaveOptionsOnRightClick(rect, group);
     }
@@ -212,7 +286,7 @@ public static class NiceHealthTab
         if (IgnoredHediffs.IsIgnored(hediff))
         {
             const float size = 20f;
-            HarmonyPatches.DrawIgnoredIcon(new Rect(rect.xMax - size - 6f, rect.y + (rect.height - size) / 2f, size, size));
+            ToggleMenu.DrawIgnoredIcon(new Rect(rect.xMax - size - 6f, rect.y + (rect.height - size) / 2f, size, size));
         }
         LeaveOptionsOnRightClick(rect, [hediff]);
     }
@@ -222,12 +296,12 @@ public static class NiceHealthTab
         var current = Event.current;
         if (current.type != EventType.MouseDown || current.button != 1 || !Mouse.IsOver(rect))
             return;
-        var options = HarmonyPatches.ToggleOptions(hediffs);
+        var options = ToggleMenu.Options(hediffs);
         if (options.Count > 0)
             pendingOptions = options;
     }
 
-    private static void FloatMenuPrefix(List<FloatMenuOption> options)
+    private static void FloatMenuPrefix(List<FloatMenuOption>? options)
     {
         if (!(inLegacyList || inPartMenu) || pendingOptions == null || options == null)
             return;
@@ -237,7 +311,7 @@ public static class NiceHealthTab
 
     private static readonly Dictionary<Type, FieldInfo> ClosureHediffFields = new();
 
-    private static Hediff HediffOf(Func<string> closure)
+    private static Hediff HediffOf(Func<string>? closure)
     {
         var target = closure?.Target;
         if (target == null)
@@ -259,14 +333,14 @@ public static class NiceHealthTab
     // surgery menu for it; the toggles for the part's conditions are added to the top of that menu.
     private static bool inPartMenu;
 
-    private static void PartMenuPrefix(Pawn pawn, BodyPartRecord part, out bool __state)
+    private static void PartMenuPrefix(Pawn? pawn, BodyPartRecord part, out bool __state)
     {
         // Legacy list rows call this too, but they already left their own options.
         __state = !inLegacyList && !inPartMenu && pawn != null;
         if (!__state)
             return;
         inPartMenu = true;
-        var options = HarmonyPatches.ToggleOptions(HediffsOf(pawn, part), part);
+        var options = ToggleMenu.Options(HediffsOf(pawn, part), part, part?.LabelCap ?? pawn.LabelShortCap);
         pendingOptions = options.Count > 0 ? options : null;
     }
 
@@ -282,7 +356,7 @@ public static class NiceHealthTab
     }
 
     /// <summary>Visible conditions on the part and the parts its surgery menu covers (organs inside it; everything on the head).</summary>
-    private static IEnumerable<Hediff> HediffsOf(Pawn pawn, BodyPartRecord part)
+    private static IEnumerable<Hediff> HediffsOf(Pawn pawn, BodyPartRecord? part)
     {
         var hediffs = pawn.health?.hediffSet?.hediffs;
         if (hediffs == null)
@@ -293,7 +367,20 @@ public static class NiceHealthTab
         var parts = new HashSet<BodyPartRecord>();
         AddPartAndChildren(part, parts);
         parts.RemoveWhere(child => child != part && !isHead && child.depth != BodyPartDepth.Inside);
+        // An operation queued on a part (an amputation, say) takes everything on it with it, so
+        // its conditions can be set too, e.g. the foot's when the leg is clicked.
+        foreach (var operated in PatientStability.QueuedOperationParts(pawn))
+            if (IsInside(part, operated))
+                AddPartAndChildren(operated, parts);
         return hediffs.Where(hediff => hediff.Visible && hediff.Part != null && parts.Contains(hediff.Part));
+    }
+
+    private static bool IsInside(BodyPartRecord ancestor, BodyPartRecord part)
+    {
+        for (var current = part; current != null; current = current.parent)
+            if (current == ancestor)
+                return true;
+        return false;
     }
 
     private static void AddPartAndChildren(BodyPartRecord part, HashSet<BodyPartRecord> parts)

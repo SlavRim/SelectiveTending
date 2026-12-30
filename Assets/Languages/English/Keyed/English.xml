@@ -1,6 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<SelectiveTending_DontTend>Don't tend: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>Tending: {0}...</SelectiveTending_TendingMenu>
 	<SelectiveTending_TendAgain>Tend again: {0}</SelectiveTending_TendAgain>
 	<SelectiveTending_Tooltip>Doctors won't tend this condition. Right-click to change.</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>Treat when stable: {0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>Treat anytime: {0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>Operations on this body part wait until the patient is stable: no bleeding, blood loss, illness or life-threatening condition. It isn't tended while an operation on it is queued. Right-click to change.</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>Operate when stable</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>The operation waits until the patient is stable: no bleeding, blood loss, illness or life-threatening condition.</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>Operate when stable: {0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>Operate anytime: {0}</SelectiveTending_OperateAnytime>
 </LanguageData>

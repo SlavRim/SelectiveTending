@@ -1,6 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<SelectiveTending_DontTend>Nicht behandeln: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>Behandlung: {0}...</SelectiveTending_TendingMenu>
 	<SelectiveTending_TendAgain>Wieder behandeln: {0}</SelectiveTending_TendAgain>
 	<SelectiveTending_Tooltip>Ärzte behandeln diesen Zustand nicht. Rechtsklick zum Ändern.</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>Behandeln, wenn stabil: {0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>Jederzeit behandeln: {0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>Operationen an diesem Körperteil warten, bis der Patient stabil ist: keine Blutung, kein Blutverlust, keine Krankheit und kein lebensbedrohlicher Zustand. Er wird nicht behandelt, solange eine Operation ansteht. Rechtsklick zum Ändern.</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>Operieren, wenn stabil</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>Die Operation wartet, bis der Patient stabil ist: keine Blutung, kein Blutverlust, keine Krankheit und kein lebensbedrohlicher Zustand.</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>Operieren, wenn stabil: {0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>Jederzeit operieren: {0}</SelectiveTending_OperateAnytime>
 </LanguageData>

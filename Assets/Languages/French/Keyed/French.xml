@@ -1,6 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<SelectiveTending_DontTend>Ne pas soigner : {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>Soins : {0}...</SelectiveTending_TendingMenu>
 	<SelectiveTending_TendAgain>Soigner à nouveau : {0}</SelectiveTending_TendAgain>
 	<SelectiveTending_Tooltip>Les médecins ne soigneront pas cette affection. Clic droit pour modifier.</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>Traiter quand stable : {0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>Traiter à tout moment : {0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>Les opérations sur cette partie du corps attendent que le patient soit stable : pas de saignement, de perte de sang, de maladie ni d'état mettant la vie en danger. Elle n'est pas soignée tant qu'une opération est en attente. Clic droit pour modifier.</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>Opérer quand stable</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>L'opération attend que le patient soit stable : pas de saignement, de perte de sang, de maladie ni d'état mettant la vie en danger.</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>Opérer quand stable : {0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>Opérer à tout moment : {0}</SelectiveTending_OperateAnytime>
 </LanguageData>

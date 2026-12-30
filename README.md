@@ -13,6 +13,11 @@ Why spend medicine and doctor time on a prisoner's wounds when you are going to 
 - Open a pawn's **Health** tab and **right-click** a condition.
 - Choose **Don't tend** to make doctors skip it. A red cross marks the condition in the health tab.
 - Right-click it again and choose **Tend again** to undo.
+- Choose **Treat when stable** on a condition to hold back operations on its body part (an amputation, say) until the
+  patient is stable: no untended bleeding, no blood loss, no temporary illness and nothing temporary in a life-threatening stage; permanent and chronic conditions, and bleeding you set to "Don't tend" (with the blood loss it causes), are ignored.
+  While such an operation is queued, the condition itself is not tended (no medicine spent on a part about to be
+  operated on) and its bleeding does not hold the operation back. Choose **Treat anytime** to undo.
+- Tick **Operate when stable** on a queued operation in the pawn's operations (bills) list to make just that operation wait until the patient is stable, whatever their conditions are set to.
 
 ### Details
 
@@ -20,6 +25,7 @@ Why spend medicine and doctor time on a prisoner's wounds when you are going to 
   Other pawns, such as raiders or released prisoners back with their faction, tend everything as usual.
 - The choice is saved with the game.
 - Ignored conditions no longer count as needing treatment, so the pawn is not kept in bed or rushed to a doctor for them.
+- Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077).
 - Safe to add to an existing save. Removing it only drops the saved choices.
 
 ### Compatibility
@@ -28,6 +34,7 @@ Why spend medicine and doctor time on a prisoner's wounds when you are going to 
   Nicer Health Tab): the cross and the right-click toggle work on its condition rows, in both the new and the
   legacy view. Clicking a body part on the doll (or a body part header) also lists the toggles for that part's
   conditions at the top of its surgery menu, as do the legacy view's condition rows.
+  Its operation rows get an **Operate when stable** checkbox too, and right-clicking one opens the same toggle.
 
 ### Links
 

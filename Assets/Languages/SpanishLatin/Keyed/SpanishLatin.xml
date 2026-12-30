@@ -1,6 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<SelectiveTending_DontTend>No tratar: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>Tratamiento: {0}...</SelectiveTending_TendingMenu>
 	<SelectiveTending_TendAgain>Volver a tratar: {0}</SelectiveTending_TendAgain>
 	<SelectiveTending_Tooltip>Los médicos no tratarán esta afección. Haz clic derecho para cambiarlo.</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>Tratar cuando esté estable: {0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>Tratar en cualquier momento: {0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>Las operaciones en esta parte del cuerpo esperan hasta que el paciente esté estable: sin sangrado, pérdida de sangre, enfermedad ni condiciones que pongan en riesgo la vida. No se trata mientras haya una operación en cola. Haz clic derecho para cambiarlo.</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>Operar cuando esté estable</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>La operación espera hasta que el paciente esté estable: sin sangrado, pérdida de sangre, enfermedad ni condiciones que pongan en riesgo la vida.</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>Operar cuando esté estable: {0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>Operar en cualquier momento: {0}</SelectiveTending_OperateAnytime>
 </LanguageData>

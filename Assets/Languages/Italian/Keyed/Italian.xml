@@ -1,6 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<SelectiveTending_DontTend>Non curare: {0}</SelectiveTending_DontTend>
+	<SelectiveTending_TendingMenu>Cure: {0}...</SelectiveTending_TendingMenu>
 	<SelectiveTending_TendAgain>Cura di nuovo: {0}</SelectiveTending_TendAgain>
 	<SelectiveTending_Tooltip>I medici non cureranno questa condizione. Clic destro per cambiare.</SelectiveTending_Tooltip>
+	<SelectiveTending_TreatWhenStable>Cura quando stabile: {0}</SelectiveTending_TreatWhenStable>
+	<SelectiveTending_TreatAnytime>Cura in qualsiasi momento: {0}</SelectiveTending_TreatAnytime>
+	<SelectiveTending_StableTooltip>Gli interventi su questa parte del corpo attendono che il paziente sia stabile: nessun sanguinamento, perdita di sangue, malattia o condizione pericolosa per la vita. Non viene curata finché è in coda un intervento. Clic destro per cambiare.</SelectiveTending_StableTooltip>
+	<SelectiveTending_OperateWhenStable>Opera quando stabile</SelectiveTending_OperateWhenStable>
+	<SelectiveTending_OperateWhenStableTip>L'intervento attende che il paziente sia stabile: nessun sanguinamento, perdita di sangue, malattia o condizione pericolosa per la vita.</SelectiveTending_OperateWhenStableTip>
+	<SelectiveTending_OperateWhenStableOption>Opera quando stabile: {0}</SelectiveTending_OperateWhenStableOption>
+	<SelectiveTending_OperateAnytime>Opera in qualsiasi momento: {0}</SelectiveTending_OperateAnytime>
 </LanguageData>
